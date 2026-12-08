@@ -48,3 +48,56 @@ img {
 a:hover {
     color: var(--red);
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    body {
+        position: relative;
+        min-height: 100vh;
+    }
+
+    .snowfall {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .snowfall::before,
+    .snowfall::after {
+        --snow-tile: 340px;
+        --snow-drift: 16px;
+        content: "";
+        position: absolute;
+        inset: calc(-1 * var(--snow-tile)) -2rem 0;
+        background-size: var(--snow-tile) var(--snow-tile);
+        animation: snowfall 19s linear infinite;
+    }
+
+    .snowfall::before {
+        background-image:
+            radial-gradient(circle at 8% 19%, #fffb 1px, transparent 2px),
+            radial-gradient(circle at 25% 61%, #fff9 1px, transparent 2px),
+            radial-gradient(circle at 42% 34%, #fffb 1px, transparent 2px),
+            radial-gradient(circle at 59% 86%, #fff9 1px, transparent 2px),
+            radial-gradient(circle at 73% 52%, #fffb 1px, transparent 2px),
+            radial-gradient(circle at 91% 9%, #fff9 1px, transparent 2px);
+    }
+
+    .snowfall::after {
+        --snow-tile: 490px;
+        --snow-drift: -26px;
+        background-image:
+            radial-gradient(circle at 12% 40%, #fffd 1.5px, transparent 3px),
+            radial-gradient(circle at 33% 79%, #fffb 2px, transparent 3.5px),
+            radial-gradient(circle at 53% 13%, #fffd 1.5px, transparent 3px),
+            radial-gradient(circle at 77% 67%, #fffb 2px, transparent 3.5px),
+            radial-gradient(circle at 94% 26%, #fffd 1.5px, transparent 3px);
+        animation-duration: 14s;
+    }
+
+    @keyframes snowfall {
+        50% { transform: translate(var(--snow-drift), calc(var(--snow-tile) / 2)); }
+        100% { transform: translateY(var(--snow-tile)); }
+    }
+}
